@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="assets/icons/icon.svg"><link rel="stylesheet" href="css/style.css"><title>Menu | Urban Café</title><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body><div id="app-header"></div>
+<div class="page-head"><div class="container"><div><h1>Our Menu</h1><p>Freshly made, served to your table</p></div></div></div>
+<div class="menu-bar"><div class="container"><div class="searchbar"><input id="search" type="search" placeholder="Search coffee, snacks, desserts…" aria-label="Search menu"></div><div class="cat-scroll" id="chips"></div></div></div>
+<main class="container"><div id="table-note"></div><div id="loading"><div class="spinner"></div></div><div id="menu-root"></div></main>
+<div class="cart-bar" id="cart-bar"><span id="cart-bar-text"></span><a class="btn" href="cart.html">View cart →</a></div>
+<div class="overlay" id="pm-overlay"><div class="modal"><button class="close" id="pm-close" aria-label="Close">×</button><div id="pm-body"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/socket.js"></script><script src="js/notifications.js"></script><script src="js/menu.js"></script>
+<script>UC.initMenu();</script></body></html>

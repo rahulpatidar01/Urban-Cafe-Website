@@ -1,0 +1,102 @@
+.wrap-narrow{width:min(760px,94%);margin:18px auto 90px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--cream-2);display:grid;place-items:center;font-size:1.6rem;overflow:hidden}
+.line .thumb img{width:100%;height:100%;object-fit:cover}
+.line h4{font-family:var(--font-body);color:var(--brown)}.line small{color:var(--muted);display:block}
+.line .note{margin-top:6px;width:100%;padding:6px 10px;border:1px dashed var(--line);border-radius:8px;font-size:.82rem}
+.sum{display:grid;gap:8px;padding:14px 0}.sum div{display:flex;justify-content:space-between}
+.sum .total{font-weight:700;font-size:1.15rem;border-top:2px solid var(--brown);padding-top:10px;color:var(--brown)}
+.stage{display:flex;gap:0;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.stage .st{flex:1;min-width:92px;text-align:center;font-size:.72rem;color:var(--muted);position:relative;padding-top:26px}
+.stage .st::before{content:"";position:absolute;top:8px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--line);transform:translateX(-50%);z-index:2}
+.stage .st::after{content:"";position:absolute;top:14px;left:-50%;width:100%;height:2px;background:var(--line);z-index:1}
+.stage .st:first-child::after{display:none}
+.stage .st.done{color:var(--ok);font-weight:600}.stage .st.done::before,.stage .st.done::after{background:var(--ok)}
+.stage .st.cur::before{background:var(--caramel);box-shadow:0 0 0 5px rgba(200,135,58,.25)}.stage .st.cur{color:var(--caramel-d);font-weight:600}
+.order-box{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.order-box header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.it{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.92rem;align-items:center}
+.countdown{font-size:1.3rem;font-weight:700;color:var(--caramel-d)}
+.invoice{background:#fff;border-radius:14px;padding:26px;box-shadow:var(--shadow)}
+.invoice .head{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.invoice .head h2{color:var(--brown)}.invoice .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:.88rem;margin-bottom:14px}
+.invoice table{width:100%;border-collapse:collapse;font-size:.9rem}
+.invoice th,.invoice td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.invoice th:nth-child(n+3),.invoice td:nth-child(n+3){text-align:right}
+.invoice .tot{margin-left:auto;width:min(320px,100%);margin-top:12px}
+.invoice .tot div{display:flex;justify-content:space-between;padding:3px 0}
+.invoice .tot .grand{font-weight:700;font-size:1.15rem;border-top:2px solid var(--brown);margin-top:6px;padding-top:8px}
+.invoice .stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);font-weight:800;padding:2px 14px;border-radius:8px;transform:rotate(-6deg);letter-spacing:.1em}
+.pay-opt{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;cursor:pointer;background:#fff}
+.pay-opt.sel{border-color:var(--caramel);background:#fff7ea}.pay-opt input{margin-top:5px;accent-color:var(--caramel)}
+.pay-opt .save{color:var(--ok);font-weight:600;font-size:.88rem}
+.items-wrap{overflow-x:auto}
+
+/* QR Scanner Modal */
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.qr-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.qr-modal-content h2 {
+  color: var(--brown);
+  margin: 8px 0;
+}
+
+.qr-modal-content p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.qr-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  cursor: pointer;
+  color: #555;
+}
+
+#qr-reader {
+  width: 100%;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#qr-status {
+  min-height: 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#qr-start {
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .qr-modal-content {
+    padding: 24px 14px;
+  }
+}
+

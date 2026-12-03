@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="../assets/icons/icon.svg"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/admin.css"><title>Staff Login | Urban Café</title></head><body class="admin">
+<div class="login-card"><h1 style="color:var(--brown);margin-bottom:4px">☕ Urban Café</h1><p style="color:var(--muted);margin-bottom:16px">Staff &amp; admin sign in</p>
+<div class="chips" style="justify-content:flex-start;margin-bottom:12px"><button class="chip active" data-k="admin">Admin</button><button class="chip" data-k="staff">Kitchen / Counter</button></div>
+<form id="f"><div class="field"><label for="u" id="ul">Email</label><input id="u" required autocomplete="username"></div>
+<div class="field"><label for="p">Password</label><input id="p" type="password" required autocomplete="current-password"></div>
+<button class="btn btn-block" type="submit">Sign in</button><div id="out"></div></form></div>
+<script src="../js/config.js"></script><script src="../js/api.js"></script>
+<script>
+let kind="admin";const U=UC;
+U.$$(".chip").forEach(b=>b.onclick=()=>{kind=b.dataset.k;U.$$(".chip").forEach(x=>x.classList.toggle("active",x===b));U.$("#ul").textContent=kind==="admin"?"Email":"Username";U.$("#u").type=kind==="admin"?"email":"text"});
+U.$("#f").onsubmit=async e=>{e.preventDefault();const out=U.$("#out");out.innerHTML="";
+ try{const body=kind==="admin"?{email:U.$("#u").value,password:U.$("#p").value}:{username:U.$("#u").value,password:U.$("#p").value};
+  const r=await U.api(kind==="admin"?"/api/admin/login":"/api/staff/login",{method:"POST",body});
+  U.store.set("uc_staff",{token:r.token,name:r.user.name,role:r.user.role,exp:Date.now()+11*3600*1000});
+  location.href=r.user.role==="admin"?"dashboard.html":r.user.role==="kitchen"?"../kitchen/kitchen.html":"orders.html";
+ }catch(err){out.innerHTML='<div class="banner err">'+U.esc(err.message)+'</div>'}};
+</script></body></html>

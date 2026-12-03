@@ -1,0 +1,44 @@
+/* body.kitchen{background:#1d130c;color:#f4e9d8;min-height:100vh}
+.k-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#2b1b11;position:sticky;top:0;z-index:20;gap:10px;flex-wrap:wrap}
+.k-top h1{font-size:1.3rem;color:#fff}
+.k-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px}
+.k-col h2{font-family:var(--font-body);font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:#d9b98a;margin-bottom:10px;display:flex;justify-content:space-between}
+.k-ticket{background:#fff8ee;color:var(--ink);border-radius:14px;padding:12px;margin-bottom:12px;border-left:8px solid var(--caramel)}
+.k-ticket.new{border-left-color:#e44}.k-ticket header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.k-ticket .big{font-size:1.5rem;font-weight:700;color:var(--brown);font-family:var(--font-head)}
+.k-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.k-item .nm{font-weight:600;font-size:1.02rem}.k-item small{display:block;color:#b0451f;font-weight:500}
+.k-ticket .age{font-size:.8rem;color:var(--muted)}
+.k-ticket .age.late{color:var(--bad);font-weight:700}
+.k-empty{opacity:.5;text-align:center;padding:30px 0}
+@media (max-width:1000px){.k-board{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.k-board{grid-template-columns:1fr}} */
+
+
+body.kitchen{background:#1d130c;color:#f4e9d8;min-height:100vh}
+.k-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#2b1b11;position:sticky;top:0;z-index:20;gap:10px;flex-wrap:wrap}
+.k-top h1{font-size:1.3rem;color:#fff}
+.k-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px}
+.k-col h2{font-family:var(--font-body);font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:#d9b98a;margin-bottom:10px;display:flex;justify-content:space-between}
+.k-ticket{background:#fff8ee;color:var(--ink);border-radius:14px;padding:12px;margin-bottom:12px;border-left:8px solid var(--caramel)}
+.k-ticket.new{border-left-color:#e44}.k-ticket header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.k-ticket .big{font-size:1.5rem;font-weight:700;color:var(--brown);font-family:var(--font-head)}
+.k-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.k-item .nm{font-weight:600;font-size:1.02rem}.k-item small{display:block;color:#b0451f;font-weight:500}
+.k-ticket .age{font-size:.8rem;color:var(--muted)}
+.k-ticket .age.late{color:var(--bad);font-weight:700}
+.k-empty{opacity:.5;text-align:center;padding:30px 0}
+@media (max-width:1000px){.k-board{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.k-board{grid-template-columns:1fr}}
+
+/* Kitchen login: centred white card (was unstyled because admin.css is not loaded on this page) */
+body.kitchen .login-card{width:min(420px,92vw);margin:12vh auto 0;background:#fff8ee;color:var(--ink);padding:32px 28px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08)}
+body.kitchen .login-card h1{color:var(--brown);font-size:1.6rem;margin-bottom:4px;text-align:center}
+body.kitchen .login-card .sub{color:var(--muted);text-align:center;font-size:.9rem;margin-bottom:18px}
+body.kitchen .login-card label{color:var(--ink);font-weight:500}
+body.kitchen .login-card .input,body.kitchen .login-card input{border:1px solid var(--line);background:#fff}
+body.kitchen .login-card .btn{margin-top:6px}
+body.kitchen .login-card p{text-align:center;color:var(--muted)}
+
+.k-top .actions,.k-ticket .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.k-item .actions{gap:8px}

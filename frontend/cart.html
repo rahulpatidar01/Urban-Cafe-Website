@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="assets/icons/icon.svg"><link rel="stylesheet" href="css/style.css"><title>Your Cart | Urban Café</title><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body><div id="app-header"></div>
+<main class="wrap-narrow"><h1 style="color:var(--brown)">Your Cart</h1><div id="note"></div><div class="panel" style="margin-top:14px" id="cart-root"></div></main>
+<!-- QR Scanner Modal -->
+<div id="qr-scanner-modal" class="qr-modal" style="display:none;">
+  <div class="qr-modal-content">
+    <button type="button" id="qr-close" class="qr-close">×</button>
+
+    <h2>Scan Your Table QR</h2>
+    <p>Please scan the QR code placed on your table to continue.</p>
+
+    <div id="qr-reader"></div>
+
+    <p id="qr-status" aria-live="polite"></p>
+
+    <button type="button" id="qr-start" class="btn btn-block">
+      Open Camera
+    </button>
+  </div>
+</div>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/socket.js"></script><script src="js/notifications.js"></script><script src="js/qr-scanner.js"></script><script src="js/cart.js"></script><script src="js/ordering.js"></script>
+<script>UC.initCart();</script></body></html>

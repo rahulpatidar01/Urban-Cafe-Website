@@ -1,0 +1,21 @@
+(function () {
+  const U = UC, A = U.admin, c = A.init("settings.html", "Settings, staff & logs", ["admin"]); if (!c) return;
+  async function load() {
+    try {
+      const [s, staff, logs, msgs] = await Promise.all([A.api("/api/admin/settings"), A.api("/api/admin/staff"), A.api("/api/admin/logs"), A.api("/api/admin/messages")]);
+      const fld = (k, l, t) => `<div class="field"><label>${l}</label><input data-k="${k}" type="${t || "text"}" value="${U.esc(s[k])}"></div>`;
+      c.innerHTML = `<div class="box"><h3>Café & billing settings</h3><form id="sf"><div class="form-grid">${fld("cafe_name", "Café name")}${fld("cafe_tagline", "Tagline")}${fld("cafe_address", "Address")}${fld("cafe_phone", "Phone")}${fld("cafe_email", "Email")}${fld("gstin", "GSTIN (printed on bills)")}${fld("tax_name", "Tax name")}${fld("tax_percent", "Tax %", "number")}
+        ${fld("grace_period_seconds", "Auto-bill grace period (seconds after everything is served)", "number")}${fld("idle_session_minutes", "Auto-close empty sessions after (minutes)", "number")}${fld("bill_footer", "Bill footer message")}
+        <div class="field"><label class="switch"><input type="checkbox" id="dbt" ${s.discount_before_tax === "1" ? "checked" : ""}> Apply online discount <b>before</b> tax (tax recalculated on discounted amount)</label><small style="color:var(--muted)">Ask your accountant which rule applies to you.</small></div></div><button class="btn">Save settings</button></form></div>
+        <div class="box"><h3>Staff logins</h3>${A.table([["Name", (x) => U.esc(x.name)], ["Username", (x) => U.esc(x.username)], ["Role", (x) => x.role], ["Last login", (x) => U.dt(x.last_login_at)], ["Active", (x) => (x.is_active ? "Yes" : "No")], ["", (x) => `<div class="actions"><button class="btn btn-sm btn-outline" data-a="${x.id}" data-v="${x.is_active ? 0 : 1}">${x.is_active ? "Disable" : "Enable"}</button><button class="btn btn-sm btn-outline" data-p="${x.id}">Reset password</button></div>`]], staff)}
+        <form id="nf" class="toolbar" style="margin-top:14px"><input class="input" id="nn" placeholder="Name" required><input class="input" id="nu" placeholder="Username" required><select class="input" id="nr"><option value="kitchen">Kitchen</option><option value="counter">Counter</option></select><input class="input" id="np" type="password" minlength="8" placeholder="Password (8+)" required><button class="btn btn-sm">Add staff</button></form></div>
+        <div class="box"><h3>Contact messages</h3>${A.table([["From", (m) => `${U.esc(m.name)}<br><small>${U.esc(m.email)}</small>`], ["Subject", (m) => U.esc(m.subject || "")], ["Message", (m) => U.esc(m.message)], ["Date", (m) => U.dt(m.created_at)]], msgs, "No messages.")}</div>
+        <div class="box"><h3>Audit log (latest 200)</h3>${A.table([["Time", (l) => U.dt(l.created_at)], ["Who", (l) => U.esc((l.actor_name || l.actor_type) || "")], ["Action", (l) => U.esc(l.action)], ["Entity", (l) => U.esc((l.entity || "") + " " + (l.entity_id || ""))], ["Details", (l) => `<small>${U.esc((l.details || "").slice(0, 140))}</small>`]], logs)}</div>`;
+      U.$("#sf").onsubmit = async (e) => { e.preventDefault(); const body = {}; U.$$("[data-k]", c).forEach((i) => (body[i.dataset.k] = i.value)); body.discount_before_tax = U.$("#dbt").checked; try { await A.api("/api/admin/settings", { method: "PUT", body }); U.toast("Settings saved", "ok"); } catch (e2) { A.err(e2); } };
+      U.$("#nf").onsubmit = async (e) => { e.preventDefault(); try { await A.api("/api/admin/staff", { method: "POST", body: { name: U.$("#nn").value, username: U.$("#nu").value, role: U.$("#nr").value, password: U.$("#np").value } }); load(); } catch (e2) { A.err(e2); } };
+      U.$$("[data-a]", c).forEach((b) => (b.onclick = async () => { try { await A.api("/api/admin/staff/" + b.dataset.a, { method: "PUT", body: { is_active: b.dataset.v === "1" } }); load(); } catch (e) { A.err(e); } }));
+      U.$$("[data-p]", c).forEach((b) => (b.onclick = async () => { const p = prompt("New password (min 8 characters):"); if (!p) return; try { await A.api("/api/admin/staff/" + b.dataset.p, { method: "PUT", body: { password: p } }); U.toast("Password updated", "ok"); } catch (e) { A.err(e); } }));
+    } catch (e) { A.err(e); }
+  }
+  load();
+})();
