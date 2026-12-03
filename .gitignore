@@ -1,0 +1,33 @@
+# --- secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+**/venv/
+**/.venv/
+*.egg-info/
+
+# --- local data ---
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+backups/
+*.sql.gz
+*.log
+
+# --- tools / OS ---
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
